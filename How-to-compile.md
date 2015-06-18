@@ -7,7 +7,10 @@ If you clone git repo and check out tag v0.2 (what we recommend), these steps ar
 
 3. Copy compiled dll (`sqlitecipher.dll` and `sqlitecipher.lib` for Qt4 and `sqlitecipher.dll` for Qt5) to Qt's plugin directory `plugins/sqldrivers`.
 
-That's all. The you could test if the plugin is loaded successfully. You could see code in `test` for how to use it. Just set your password with `QSqlDatabase::setPassword()` function, that is all you need.
+That's all. The you could test if the plugin is loaded successfully. You could see code in `test` for how to use it. Just set your password with `QSqlDatabase::setPassword()` function, that is all you need, e.g.:
+
+QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
+dbconn.setPassword("YourPasswort");
 
 ## v0.1
 If you clone git repo and check out tag v0.1, here is just for v0.1:
