@@ -9,8 +9,8 @@ If you clone git repo and check out tag v0.2 (what we recommend), these steps ar
 
 That's all. The you could test if the plugin is loaded successfully. You could see code in `test` for how to use it. Just set your password with `QSqlDatabase::setPassword()` function, that is all you need, e.g.:
 
-QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
-dbconn.setPassword("YourPasswort");
+`QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
+dbconn.setPassword("YourPasswort");`
 
 ## v0.1
 If you clone git repo and check out tag v0.1, here is just for v0.1:
