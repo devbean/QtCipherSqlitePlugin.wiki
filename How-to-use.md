@@ -53,7 +53,7 @@ dbconn.setPassword("test");
 dbconn.setConnectOptions("QSQLITE_CREATE_KEY");
 ```
 
-### Reset Password
+### Update Password
 If you want to update the password of a database, use connect option `QSQLITE_UPDATE_KEY` as while as set the old password for `QSqlDatabase` and specify the new one using `QSQLITE_UPDATE_KEY`:
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
