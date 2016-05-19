@@ -8,4 +8,6 @@ wxSQLite3 is a C++ wrapper around the public domain SQLite 3.x database and is s
 
 You could find how to [[compile|how-to-compile]] this plugin here.
 
+You could find how to [[use|how-to-use]] this plugin here.
+
 Changes are shown [[here|Changes]].
