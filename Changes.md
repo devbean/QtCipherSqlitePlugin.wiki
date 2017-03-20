@@ -1,4 +1,5 @@
 ## 0.6 2017-03-20
+* Fix cannot open database with `QSQLITE_OPEN_READONLY` connection.
 * Fix a crash bug compiling with gcc.
 * Update sqlite to 3.17.0
 * Update wxSqlite3 to 3.5.2
