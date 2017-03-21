@@ -1,7 +1,7 @@
-## 0.5
+## 0.5 ~ 0.6
 From this version, we removed Qt private headers, you don't have to edit any code in this project. So compile the plugin is rather simple, just open .pro file using QtCreator and build... Tata!
 
-Don't forget to copy compiled dll (`sqlitecipher(d).dll` and `sqlitecipher(d).lib` for Qt4 and `sqlitecipher(d).dll` for Qt5) to Qt's plugin directory `plugins/sqldrivers`.
+Don't forget to copy compiled dll (`sqlitecipher(d).dll` and `sqlitecipher(d).lib` for Qt4 and `sqlitecipher(d).dll` for Qt5) to Qt's plugin directory `plugins/sqldrivers`. Or simply use `make install` if you could.
 
 ## 0.4
 1. Change QT5_SRC_PATH (or QT4_SRC_PATH) in `sqlitecipher/qt_p.pri` in order to find `qsqlcachedresult_p.h`. If you forget, qmake will raise an error.
