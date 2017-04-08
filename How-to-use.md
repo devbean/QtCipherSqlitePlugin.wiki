@@ -1,4 +1,4 @@
-Once you compiled the plugin and copy necessary files to correct path, you could use it. Usage for iOS could be found [here](../plugin-for-ios).
+Once you compiled the plugin and copy necessary files to correct path, you could use it. Usage for iOS could be found [here](plugin-for-ios).
 
 ## Check if The Plugin Is Loaded
 You could use this statement to check if the plugin is loaded successfully:
