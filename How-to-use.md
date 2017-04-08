@@ -1,4 +1,4 @@
-Once you compiled the plugin and copy necessary files to correct path, you could use it.
+Once you compiled the plugin and copy necessary files to correct path, you could use it. Usage for iOS could be found [here](../plugin-for-ios).
 
 ## Check if The Plugin Is Loaded
 You could use this statement to check if the plugin is loaded successfully:
@@ -30,14 +30,14 @@ dbconn.close();
 ## More Connect Options (From v0.4)
 You could set more connect options using this plugin.
 * Provided by Qt SqlitePlugin
- * QSQLITE_BUSY_TIMEOUT
- * QSQLITE_OPEN_READONLY
- * QSQLITE_OPEN_URI
- * QSQLITE_ENABLE_SHARED_CACHE
+  * QSQLITE_BUSY_TIMEOUT
+  * QSQLITE_OPEN_READONLY
+  * QSQLITE_OPEN_URI
+  * QSQLITE_ENABLE_SHARED_CACHE
 * Added by QtCipherSqlitePlugin
- * QSQLITE_CREATE_KEY
- * QSQLITE_UPDATE_KEY
- * QSQLITE_REMOVE_KEY
+  * QSQLITE_CREATE_KEY
+  * QSQLITE_UPDATE_KEY
+  * QSQLITE_REMOVE_KEY
 
 Use these connect options as following:
 ```c++
