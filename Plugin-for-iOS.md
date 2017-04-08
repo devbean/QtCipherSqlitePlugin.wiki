@@ -1,0 +1,1 @@
+SqliteCipherDriverPlugin could be used for iOS.
