@@ -10,4 +10,4 @@ You could find how to [[compile|how-to-compile]] this plugin here.
 
 You could find how to [[use|how-to-use]] this plugin here.
 
-Changes are shown [[here|Changes]].
+Changes are shown [[here|https://github.com/devbean/QtCipherSqlitePlugin/blob/master/CHANGELOG.md]].
