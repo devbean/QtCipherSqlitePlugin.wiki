@@ -2,7 +2,8 @@
 
 My code is:
 
-`     checkDb = QSqlDatabase::addDatabase("SQLITECIPHER");
+`   
+    checkDb = QSqlDatabase::addDatabase("SQLITECIPHER");
     checkDb.setDatabaseName("test.db");
     checkDb.setPassword("test");
 
@@ -17,3 +18,6 @@ My code is:
     }
     checkDb.close();`
 
+ How Can I fix it?
+
+ 
