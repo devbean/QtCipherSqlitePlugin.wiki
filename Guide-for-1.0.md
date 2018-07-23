@@ -35,10 +35,7 @@ cd QtCipherSqlitePlugin
 git checkout 1.0
 cd sqlitecipher
 mkdir -p build && cd build
-qmake ../qsqlcipher.pro
-# Or if the sqlcipher library was built with the ENABLE_COLUMN_METADATA macro
-# defined, enable it also for qsqlcipher. Replace the above qmake command with
-# qmake ../qsqlcipher.pro DEFINES+=ENABLE_COLUMN_METADATA
+qmake ../sqlitecipher.pro
 make
 make install  # most propably with sudo
 ```
