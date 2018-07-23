@@ -153,7 +153,7 @@ Valid values of `QSQLITE_USE_CIPHER` are:
 * `chacha20`
 * `sqlcipher`
 
-## <a name="cihpers" />Supported ciphers and their options
+## <a name="ciphers" />Supported ciphers and their options
 
 You could set detail parameters of each cipher using connection options.
 
