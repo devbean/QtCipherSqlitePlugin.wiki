@@ -1,4 +1,4 @@
-QtCipherSqlitePlugin 1.0 is released. It is based on wxSqlite3 4.0 and adds so many new features. This is a users guide for 1.0.
+QtCipherSqlitePlugin 1.0 is released. It is based on wxSqlite3 4.0 and adds so many new features. This is a users guide for 1.0. **Version 1.0 only tested with Qt 5.11 MSVC2017.**
 
 ## Table of contents
 
