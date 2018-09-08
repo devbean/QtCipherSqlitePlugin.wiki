@@ -189,9 +189,10 @@ The cipher does not use a HMAC, and requires therefore no reserved bytes per dat
 
 The following table lists all parameters related to this cipher that can be set before activating database encryption.
 
-| Parameter | Default | Min | Max | Description |
-| :--- | :---: | :---: | :---: | :--- |
-| AES128CBC_LEGACY | 0 | 0 | 1 | Boolean flag whether the legacy mode should be used |
+| Parameter | Default | Min | Max | Description | Since |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| AES128CBC_LEGACY | 0 | 0 | 1 | Boolean flag whether the legacy mode should be used | v1.0 |
+| AES128CBC_LEGACY_PAGE_SIZE | 0 | 0 | 65536 | Page size to use in legacy mode, 0 = default SQLite page size | v1.2 |
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
@@ -207,10 +208,11 @@ The cipher does not use a Hash Message Authentication Code (HMAC), and requires 
 
 The following table lists all parameters related to this cipher that can be set before activating database encryption.
 
-| Parameter | Default | Min | Max | Description |
-| :--- | :---: | :---: | :---: | :--- |
-| AES256CBC_KDF_ITER | 4001 | 1 | | Number of iterations for the key derivation function
-| AES256CBC_LEGACY | 0 | 0 | 1 | Boolean flag whether the legacy mode should be used |
+| Parameter | Default | Min | Max | Description | Since |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| AES256CBC_KDF_ITER | 4001 | 1 | | Number of iterations for the key derivation function | v1.0 |
+| AES256CBC_LEGACY | 0 | 0 | 1 | Boolean flag whether the legacy mode should be used | v1.0 |
+| AES256CBC_LEGACY_PAGE_SIZE | 0 | 0 | 65536 | Page size to use in legacy mode, 0 = default SQLite page size | v1.2 |
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
@@ -228,10 +230,11 @@ One-time keys per database page are derived from the encryption key, the page nu
 
 The following table lists all parameters related to this cipher that can be set before activating database encryption.
 
-| Parameter | Default | sqleet | Min | Max | Description |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| CHACHA20_KDF_ITER | 64007 | 12345 | 1 | | Number of iterations for the key derivation function |
-| CHACHA20_LEGACY | 0 | 1 | 0 | 1 | Boolean flag whether the legacy mode should be used. |
+| Parameter | Default | sqleet | Min | Max | Description | Since |
+| :--- | :---: | :---: | :---: | :---: | :--- | :---: |
+| CHACHA20_KDF_ITER | 64007 | 12345 | 1 | | Number of iterations for the key derivation function | v1.0 |
+| CHACHA20_LEGACY | 0 | 1 | 0 | 1 | Boolean flag whether the legacy mode should be used. | v1.0 |
+| CHACHA20_LEGACY_PAGE_SIZE | 4096 | 4096 | 0 | 65536 | Page size to use in legacy mode, 0 = default SQLite page size | v1.2 |
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
@@ -245,14 +248,15 @@ A random 16 bytes  initial vector (nonce) for the encryption of each database pa
 
 The following table lists all parameters related to this cipher that can be set before activating database encryption. The columns labelled **v3**, **v2**, and **v1** show the parameter values used in legacy SQLCipher versions **3**, **2**, and **1** respectively. To access databases encrypted with the respective SQLCipher version the listed parameters have to be set explicitly.
 
-| Parameter | Default | v3 | v2 | v1 | Min | Max | Description |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| SQLCIPHER_KDF_ITER | 64000 | 64000 | 4000 | 4000 | 1 | | Number of iterations for key derivation |
-| SQLCIPHER_FAST_KDF_ITER | 2 | 2 | 2 | 2 | 1 | | Number of iterations for HMAC key derivation |
-| SQLCIPHER_HMAC_USE | 1 | 1 | 1 | 0 | 0 | 1 | Flag whether a HMAC should be used |
-| SQLCIPHER_HMAC_PGNO | 1 | 1 | 1 | n/a | 0 | 2 | Storage type for page number in HMAC:<br/>0 = native, 1 = little endian, 2 = big endian|
-| SQLCIPHER_HMAC_SALT_MASK | 0x3a | 0x3a | 0x3a | n/a | 0 | 255 | Mask byte for HMAC salt |
-| SQLCIPHER_LEGACY | 0 | 1 | 1 | 1 | 0 | 1 | Boolean flag whether the legacy mode should be used |
+| Parameter | Default | v3 | v2 | v1 | Min | Max | Description | Since |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| SQLCIPHER_KDF_ITER | 64000 | 64000 | 4000 | 4000 | 1 | | Number of iterations for key derivation | v1.0 |
+| SQLCIPHER_FAST_KDF_ITER | 2 | 2 | 2 | 2 | 1 | | Number of iterations for HMAC key derivation | v1.0 |
+| SQLCIPHER_HMAC_USE | 1 | 1 | 1 | 0 | 0 | 1 | Flag whether a HMAC should be used | v1.0 |
+| SQLCIPHER_HMAC_PGNO | 1 | 1 | 1 | n/a | 0 | 2 | Storage type for page number in HMAC:<br/>0 = native, 1 = little endian, 2 = big endian| v1.0 |
+| SQLCIPHER_HMAC_SALT_MASK | 0x3a | 0x3a | 0x3a | n/a | 0 | 255 | Mask byte for HMAC salt | v1.0 |
+| SQLCIPHER_LEGACY | 0 | 1 | 1 | 1 | 0 | 1 | Boolean flag whether the legacy mode should be used | v1.0 |
+| SQLCIPHER_LEGACY_PAGE_SIZE | 1024 | 1024 | 1024 | 1024 | 0 | 65536 | Page size to use in legacy mode, 0 = default SQLite page size | v1.2 |
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
