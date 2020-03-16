@@ -1,4 +1,4 @@
-QtCipherSqlitePlugin 1.x is released. It is based on wxSqlite3 4.0 and adds so many new features. This is a users guide for 1.x
+This is a users guide for 1.3. If you are looking for earlier versions, please check other wiki pages.
 
 ## Table of contents
 
@@ -19,7 +19,7 @@ QtCipherSqlitePlugin 1.x is released. It is based on wxSqlite3 4.0 and adds so m
   - [wxSQLite3: AES 128 Bit CBC - No HMAC](#cipher_aes128cbc)
   - [wxSQLite3: AES 256 Bit CBC - No HMAC](#cipher_aes256cbc)
   - [sqleet: ChaCha20 - Poly1305 HMAC](#cipher_chacha20)
-  - [SQLCipher: AES 256 Bit CBC - SHA1 HMAC](#cipher_sqlcipher)
+  - [SQLCipher: AES 256 Bit CBC - SHA1/SHA256/SHA512 HMAC](#cipher_sqlcipher)
 - [Legacy cipher modes](#legacy)
 
 ## <a name="compile">Compile from source</a>
@@ -252,37 +252,46 @@ A random 16 bytes initial vector (nonce) for the encryption of each database pag
 
 The following table lists all parameters related to this cipher that can be set before activating database encryption. The columns labelled **v4**, **v3**, **v2**, and **v1** show the parameter values used in legacy SQLCipher versions **3**, **2**, and **1** respectively. To access databases encrypted with the respective SQLCipher version the listed parameters have to be set explicitly.
 
-| Parameter | Default | v4 | v3 | v2 | v1 | Min | Max | Description | Since |
+| Parameter | Default | v4 | v3 | v2 | v1 | Min | Max | Description | Version |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
 | SQLCIPHER_KDF_ITER | 256000 | 256000 | 64000 | 4000 | 4000 | 1 | | Number of iterations for key derivation | v1.0 |
 | SQLCIPHER_FAST_KDF_ITER | 2 | 2 | 2 | 2 | 2 | 1 | | Number of iterations for HMAC key derivation | v1.0 |
 | SQLCIPHER_HMAC_USE | 1 | 1 | 1 | 1 | 0 | 0 | 1 | Flag whether a HMAC should be used | v1.0 |
 | SQLCIPHER_HMAC_PGNO | 1 | 1 | 1 | 1 | n/a | 0 | 2 | Storage type for page number in HMAC:<br/>0 = native, 1 = little endian, 2 = big endian| v1.0 |
 | SQLCIPHER_HMAC_SALT_MASK | 0x3a | 0x3a | 0x3a | 0x3a | n/a | 0 | 255 | Mask byte for HMAC salt | v1.0 |
-| SQLCIPHER_LEGACY | 0 | 1 | 1 | 1 | 0 | 1 | Boolean flag whether the legacy mode should be used | v1.0 |
-| SQLCIPHER_LEGACY_PAGE_SIZE | 1024 | 1024 | 1024 | 1024 | 0 | 65536 | Page size to use in legacy mode, 0 = default SQLite page size | v1.2 |
+| SQLCIPHER_LEGACY | 0 | 4 | 3 | 2 | 1 | 0 | 4 | SQLCipher version to be used in legacy mode | v1.0, changed from v1.3 |
+| SQLCIPHER_LEGACY_PAGE_SIZE | 4096 | 4096 | 1024 | 1024 | 1024 | 0 | 65536 | Page size to use in legacy mode, 0 = default SQLite page size | v1.2 |
+| SQLCIPHER_KDF_ALGORITHM | 2 | 2 | 0 | 0 | 0 | 0 | 2 | Hash algoritm for key derivation function 0 = SHA1, 1 = SHA256, 2 = SHA512 | v1.3 |
+| SQLCIPHER_HMAC_ALGORITHM | 2 | 2 | 0 | 0 | 0 | 0 | 2 | Hash algoritm for HMAC calculation 0 = SHA1, 1 = SHA256, 2 = SHA512 | v1.3 |
+| SQLCIPHER_PLAINTEXT_HEADER_SIZE | 0 | 0 | n/a | n/a | n/a | 0 | 100 | Size of plaintext database header must be multiple of 16, i.e. 32 | v1.3 |
 
-**Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
+**Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed. However, the default legacy mode for the various SQLCipher versions can be easily set using just the parameter `SQLCIPHER_LEGACY` set to the requested version number. That is, all other parameters have to be specified only, if their requested value deviates from the default value.
+
+**Note**: Version 4 of SQLCipher introduces a new parameter `SQLCIPHER_PLAINTEXT_HEADER_SIZE` to overcome an issue with shared encrypted databases under iOS. If this parameter is set to a non-zero value (like 16 or 32), the corresponding number of bytes at the beginning of the database header are not encrypted allowing iOS to identify the file as a SQLite database file. The drawback of this approach is that the cipher salt used for the key derivation can't be stored in the database header any longer. Therefore it is necessary to retrieve the cipher salt on creating a new database, and to specify the salt on opening an existing database. The cipher salt can be retrieved with the function `wxsqlite3_codec_data` using parameter `cipher_salt`, and has to be supplied on opening a database via the database URI parameter `cipher_salt`.
 
 ## <a name="legacy"> Legacy cipher modes</a>
 
-All supported encryption ciphers have a **legacy** mode. In this mode the bytes 16 through 23 of the database header are encrypted, too. This is in conflict with the description of the official  [SQLite Encryption Extension (SEE)](https://www.sqlite.org/see), stating that bytes 16 through 23 of the database file contain header information which is not encrypted. This is important, because these bytes are read and interpreted by the SQLite code before any encryption extension gets the chance to decrypt the database header.
+SQLite reads bytes 16 through 23 from the [database header](https://www.sqlite.org/fileformat.html#the_database_header) before the database file is actually opened. The main purpose of this is to detect the page size and the number of reserved bytes per page. Legacy ciphers used to encrypt these header bytes as well, but this may prevent SQLite from successfully opening the database file.
 
-If bytes 16 through 23 of the database header are encrypted, SQLite is usually not able to determine the page size of the database file correctly. Therefore either the encryption extension itself or the user has to explicitly set the correct page size. If this is not done, SQLite might fail to access the encrypted database.
+The official [SQLite Encryption Extension (SEE)](https://www.sqlite.org/see) leaves these header bytes unencrypted for this reason. Since version 3.1.0, wxSQLite3 also doesn't encrypt these header bytes unless the `legacy` parameter is explicitly set.
 
-Starting with the release of wxSQLite3 version 3.1.0 the code of the encryption extension for both wxSQLite3 ciphers (AES 128 Bit and AES 256 Bit) has been adjusted to fix potential problem resulting from encrypting bytes 16 through 23 of the database header, although chances were low that users of the prior versions of the encryption extension experienced problems, namely at most 1 out of 8192 cases.
+When using the ciphers **sqleet** (ChaCha20) or **SQLCipher**, this means that the databases written by wxSQLite3 won't be compatible with the original ciphers provided by [sqleet](https://github.com/resilar/sqleet) and [SQLCipher (Zetetic LLC)](http://zetetic.net) unless the `legacy` parameter is explicitly set. This is because the original implementations fully encrypt the database header by default. (Note that **sqleet** can also be compiled in non-legacy mode, and future releases of **SQLCipher** will probably provide this option as well.)
 
-The good news for users of prior versions of the wxSQLite3 ciphers is that the new version transparently converts existing encrypted databases to the new format. However, this is a one-way process, that is, once converted a database file can't be handled anymore by prior versions of the encryption extension. Instead, one will get the error message "not a database file or encrypted".
+If a database is encrypted in legacy mode, then the `legacy` parameter *must* be set to **_true_** and the `legacy_page_size` parameter *should* be set to the correct page size. If this isn't done, wxSQLite3 might fail to access the database. Use [`wxsqlite3_config_cipher()`](#encryption_config_cipher) to set these parameters.
 
-For the ciphers **sqleet** (ChaCha20) and **SQLCipher** the wxSQLite3 encryption extension offers variants that respect the SQLite requirements and do not encrypt the database header bytes 16 to 23. However, the resulting databases are not compatible with the original ciphers provided by [sqleet](https://github.com/resilar/sqleet) resp [SQLCipher (Zetetic LLC)](http://zetetic.net).
+When accessing a database encrypted with wxSQLite3 ciphers **AES-128** or **AES-256** in legacy format, then wxSQLite3 transparently converts the database into the new format unless the `legacy` parameter is explicitly set. Note that wxSQLite3 versions prior to 3.1.0 won't be able to access non-legacy database files and will report the error message "not a database file or encrypted" instead.
 
-It is strongly recommended that the new encryption scheme is used, since it provides better compatibility with SQLite. However, if you need at all costs for some reason the old behaviour, you can activate it by defining the following preprocessor symbol:
+It's strongly recommended to use the new encryption scheme, since it provides better compatibility with SQLite. The unencrypted header bytes don't reveal any sensitive information. Note, however, that it will actually be possible to recognize encrypted SQLite database files as such. This isn't usually a problem since the purpose of a specific file can almost always be deduced from context anyway.
 
-```C
-#define WXSQLITE3_USE_OLD_ENCRYPTION_SCHEME
-```
-This sets the default value of the **legacy** parameter of the wxSQLite3 ciphers to **_true_**. However, the values of all parameters can be temporarily or permanently overwritten.
+It's also possible to activate the legacy mode at compile time by defining the following preprocessor symbols:
 
-For the **sqleet** and **SQLCipher** ciphers the situation is a bit different. Their original implementations do not offer the option to leave bytes 16 through 23 of the database header unencrypted (although this is probably about to change at least for a future release of **SQLCipher**). Therefore the implementation of these ciphers in the **wxSQLite3** encryption extension includes a mode where bytes 16 through 23 of the database header are not encrypted.
+| Preprocessor symbol | Description |
+| :--- | :--- |
+| `WXSQLITE3_USE_OLD_ENCRYPTION_SCHEME` | Enable legacy mode for wxSQLite3 ciphers **AES-128** and **AES-256** |
+| `WXSQLITE3_USE_SQLEET_LEGACY` | Enable legacy mode for **sqleet** (ChaCha20) cipher |
+| `WXSQLITE3_USE_SQLCIPHER_LEGACY` | Enable legacy mode for **SQLCipher** cipher |
 
-If it is required to access legacy **sqleet** or **SQLCipher** databases this is possible by setting the value of the **legacy** parameter to **_true_**. Additionally, it might be required to explicitly set the page size.
+For the **SQLCipher** support the default version can be selected at compile time by defining the following preprocessor symbol:
+
+| Preprocessor symbol | Description |
+| `SQLCIPHER_VERSION_DEFAULT` | Select default **SQLCipher** version 1, 2, 3, or 4 |
