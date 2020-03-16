@@ -22,13 +22,13 @@ QtCipherSqlitePlugin 1.x is released. It is based on wxSqlite3 4.0 and adds so m
   - [SQLCipher: AES 256 Bit CBC - SHA1 HMAC](#cipher_sqlcipher)
 - [Legacy cipher modes](#legacy)
 
-## <a name="compile" />Compile from source
+## <a name="compile">Compile from source</a>
 To compile version 1.0, clone this project and checkout tag 1.0. There are three subdirectories as follows:
 * sqlitecipher: source of QtCipherSqlitePlugin.
 * test: unit test for QtCipherSqlitePlugin.
 * testapp: an execuable application which uses QtCipherSqlitePlugin.
 
-### <a name="compile-instructions" />Build instructions
+### <a name="compile-instructions">Build instructions</a>
 ```
 git clone https://github.com/devbean/QtCipherSqlitePlugin.git
 cd QtCipherSqlitePlugin
@@ -40,19 +40,19 @@ make
 make install  # most propably with sudo
 ```
 
-### <a name="compile-qtc" />Compile using Qt Creator
+### <a name="compile-qtc">Compile using Qt Creator</a>
 To compile the plugin, open the .pro file using Qt Creator, build it. It will be built in shadow target directory if there is no error. Then copy compiled dll (sqlitecipher(d).dll and sqlitecipher(d).lib for Qt4 and sqlitecipher(d).dll for Qt5) to Qt's plugin directory plugins/sqldrivers.
 
-## <a name="usage" />Usage
+## <a name="usage">Usage</a>
 
-### <a name="check-loaded" />Check if the plugin is loaded
+### <a name="check-loaded">Check if the plugin is loaded</a>
 You could use this statement to check if the plugin is loaded successfully:
 ```c++
 qDebug() << QSqlDatabase::drivers();
 ```
 If you could find `SQLITECIPHER` in the output line, that means everything is OK.
 
-### <a name="use-qsqldatabase" />Use `QSqlDatabase` as usual
+### <a name="use-qsqldatabase">Use `QSqlDatabase` as usual</a>
 If the plugin is OK, you could use `QSqlDatabase` to operate your SQLite database as usual.
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
@@ -73,7 +73,7 @@ QSqlQuery query;
 dbconn.close();
 ```
 
-### <a name="connection-options" />Connection options
+### <a name="connection-options">Connection options</a>
 Connection options will be used for opening database files. You can set connection options using `setConnectOptions()` function as following:
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
@@ -99,7 +99,7 @@ While QtCipherSqlitePlugin adds more connection options.
 * `QSQLITE_REMOVE_KEY`: Removes the exsiting password.
 * `QSQLITE_USE_CIPHER`: Sets encryption cipher. There are **more** options for configurating each cipher, we will show them later.
 
-### <a name="create-key" />Encrypts an existing database
+### <a name="create-key">Encrypts an existing database</a>
 If you want to encrypt an existing database which has no password, use connect option `QSQLITE_CREATE_KEY` as while as set a password for `QSqlDatabase`:
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
@@ -111,7 +111,7 @@ if (!dbconn.open()) {
 }
 ```
 
-### <a name="update-key" />Updates the password
+### <a name="update-key">Updates the password</a>
 If you want to update the password of an encrypted database, use connect option `QSQLITE_UPDATE_KEY` as while as set the old password for `QSqlDatabase` and specify the new one using `QSQLITE_UPDATE_KEY`:
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
@@ -120,7 +120,7 @@ dbconn.setPassword("test"); // the old password is 'test'
 dbconn.setConnectOptions("QSQLITE_UPDATE_KEY=newtest"); // set new password 'newtest'
 ```
 
-### <a name="remove-key" />Removes the password
+### <a name="remove-key">Removes the password</a>
 If you want to remove the password of an encrypted database, use connect option `QSQLITE_REMOVE_KEY` as while as set the password for `QSqlDatabase`:
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
@@ -129,17 +129,17 @@ dbconn.setPassword("test"); // the exsiting password is 'test'
 dbconn.setConnectOptions("QSQLITE_REMOVE_KEY");
 ```
 
-## <a name="set-cipher" />Specifies encrypt cipher
+## <a name="set-cipher">Specifies encrypt cipher</a>
 From version 1.0, QtCipherSqlitePlugin supports specifying cipher algorithm at runtime. You could also specify the default cipher when compile the plugin.
 
-### <a name="set-default-cipher" />Specifies default cipher at compile time
+### <a name="set-default-cipher">Specifies default cipher at compile time</a>
 Default cipher is specified at compile time. In order to specify the default cipher, open 'sqlitecipher/sqlite3/sqlite3.pri', find `CODEC_TYPE=CODEC_TYPE_CHACHA20` in line `DEFINES += ...`, change the value of `CODEC_TYPE`. The valid values are:
 * `CODEC_TYPE_AES128`
 * `CODEC_TYPE_AES256`
 * `CODEC_TYPE_CHACHA20`(Default)
 * `CODEC_TYPE_SQLCIPHER`
 
-### <a name="set-runtime-cipher" />Specifies cipher at runtime
+### <a name="set-runtime-cipher">Specifies cipher at runtime</a>
 Connection option `QSQLITE_USE_CIPHER` could specify cipher at runtime. Use code as following:
 ```c++
 QSqlDatabase dbconn = QSqlDatabase::addDatabase("SQLITECIPHER");
@@ -153,7 +153,7 @@ Valid values of `QSQLITE_USE_CIPHER` are:
 * `chacha20`
 * `sqlcipher`
 
-## <a name="ciphers" />Supported ciphers and their options
+## <a name="ciphers">Supported ciphers and their options</a>
 
 You could set detail parameters of each cipher using connection options.
 
@@ -181,7 +181,7 @@ Definition of abbreviations:
 
 Following is the detail information of these ciphers. Note you could set parameter values in connection options for the specified cipher.
 
-#### <a name="cipher_aes128cbc"/>wxSQLite3: AES 128 Bit CBC - No HMAC
+#### <a name="cipher_aes128cbc">wxSQLite3: AES 128 Bit CBC - No HMAC</a>
 
 This cipher was added to **wxSQLite3** in 2007 as the first supported encryption scheme. It is a 128 bit AES encryption in CBC mode.
 
@@ -200,7 +200,7 @@ The following table lists all parameters related to this cipher that can be set 
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
-#### <a name="cipher_aes256cbc"/>wxSQLite3: AES 256 Bit CBC - No HMAC
+#### <a name="cipher_aes256cbc">wxSQLite3: AES 256 Bit CBC - No HMAC</a>
 
 This cipher was added to **wxSQLite3** in 2010. It is a 256 bit AES encryption in CBC mode.
 
@@ -220,7 +220,7 @@ The following table lists all parameters related to this cipher that can be set 
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
-#### <a name="cipher_chacha20"/>sqleet: ChaCha20 - Poly1305 HMAC
+#### <a name="cipher_chacha20">sqleet: ChaCha20 - Poly1305 HMAC</a>
 
 This cipher was introduced for SQLite database encryption by the project [sqleet](https://github.com/resilar/sqleet) in 2017.
 
@@ -242,7 +242,7 @@ The following table lists all parameters related to this cipher that can be set 
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
-#### <a name="cipher_sqlcipher"/> SQLCipher: AES 256 Bit CBC - SHA1/SHA256/SHA512 HMAC
+#### <a name="cipher_sqlcipher"> SQLCipher: AES 256 Bit CBC - SHA1/SHA256/SHA512 HMAC</a>
 
 SQLCipher was developed by [Zetetic LLC](http://zetetic.net) and initially released in 2008. It is a 256 bit AES encryption in CBC mode.
 
@@ -264,7 +264,7 @@ The following table lists all parameters related to this cipher that can be set 
 
 **Note**: It is not recommended to use _legacy_ mode for encrypting new databases. It is supported for compatibility reasons only, so that databases that were encrypted in _legacy_ mode can be accessed.
 
-## <a name="legacy" /> Legacy cipher modes
+## <a name="legacy"> Legacy cipher modes</a>
 
 All supported encryption ciphers have a **legacy** mode. In this mode the bytes 16 through 23 of the database header are encrypted, too. This is in conflict with the description of the official  [SQLite Encryption Extension (SEE)](https://www.sqlite.org/see), stating that bytes 16 through 23 of the database file contain header information which is not encrypted. This is important, because these bytes are read and interpreted by the SQLite code before any encryption extension gets the chance to decrypt the database header.
 
